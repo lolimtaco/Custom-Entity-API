@@ -1,0 +1,1 @@
+$execute store result entity @s data.attacks.choice int 1 run data get entity @s data.attacks.mid[$(choice_index)]

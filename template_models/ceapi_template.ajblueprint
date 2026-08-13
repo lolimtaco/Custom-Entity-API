@@ -1,0 +1,1664 @@
+{
+	"meta": {
+		"format": "animated-java:format/blueprint",
+		"format_version": "1.10.1",
+		"uuid": "1ca2c891-b024-b178-e90e-dcc86d5411c3",
+		"save_location": "E:\\MINECRAFT\\SERVER CONTENT\\SMITHED SUMMIT\\Custom Entity API\\template_models\\ceapi_template.ajblueprint",
+		"last_used_blueprint_id": ""
+	},
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"blueprint_settings": {
+		"blueprint_id": "aj:ceapi_template",
+		"render_box": [48, 48],
+		"target_minecraft_version": "1.21.10",
+		"on_post_tick_function": "function ceapi:global/model with entity @s data"
+	},
+	"elements": [
+		{
+			"name": "hitbox",
+			"position": [0, 0, 0],
+			"rotation": [0, 0, 0],
+			"ignore_inherited_scale": false,
+			"visibility": true,
+			"locked": false,
+			"scope": 0,
+			"config": {
+				"use_entity": true,
+				"entity_type": "minecraft:interaction",
+				"sync_passenger_rotation": false,
+				"on_summon_function": "data merge entity @s {width:0f,height:0f,Tags:[\"aj.ceapi_template.special_hitbox\"]}\ndata remove entity @s CustomName",
+				"on_remove_function": "",
+				"on_tick_function": "function ceapi:global/special_attacks/loop"
+			},
+			"uuid": "3102e53c-575d-7503-f508-77737bc9883f",
+			"type": "locator"
+		}
+	],
+	"groups": [
+		{
+			"name": "all",
+			"uuid": "bb7dedb3-9a0e-92c0-4d9b-bc883127e6b4",
+			"export": true,
+			"locked": false,
+			"scope": 0,
+			"selected": false,
+			"_static": {
+				"properties": {},
+				"temp_data": {}
+			},
+			"origin": [0, 0, 0],
+			"rotation": [0, 0, 0],
+			"color": 0,
+			"onSummonFunction": "",
+			"configs": {
+				"default": {},
+				"variants": {}
+			},
+			"itemModelProperties": {
+				"tints": []
+			},
+			"children": [],
+			"reset": false,
+			"shade": true,
+			"mirror_uv": false,
+			"visibility": true,
+			"autouv": 0,
+			"isOpen": true,
+			"primary_selected": false
+		},
+		{
+			"name": "special_hitbox",
+			"uuid": "ba31098a-af2e-07fe-6e55-6fa65175593a",
+			"export": true,
+			"locked": false,
+			"scope": 0,
+			"selected": false,
+			"_static": {
+				"properties": {},
+				"temp_data": {}
+			},
+			"origin": [0, 0, 0],
+			"rotation": [0, 0, 0],
+			"color": 0,
+			"onSummonFunction": "",
+			"configs": {
+				"default": {},
+				"variants": {}
+			},
+			"itemModelProperties": {
+				"tints": []
+			},
+			"children": [],
+			"reset": false,
+			"shade": true,
+			"mirror_uv": false,
+			"visibility": true,
+			"autouv": 0,
+			"isOpen": true,
+			"primary_selected": false
+		}
+	],
+	"outliner": [
+		{
+			"uuid": "bb7dedb3-9a0e-92c0-4d9b-bc883127e6b4",
+			"isOpen": true,
+			"children": [
+				{
+					"uuid": "ba31098a-af2e-07fe-6e55-6fa65175593a",
+					"isOpen": true,
+					"children": ["3102e53c-575d-7503-f508-77737bc9883f"]
+				}
+			]
+		}
+	],
+	"textures": [],
+	"variants": {
+		"default": {
+			"name": "default",
+			"display_name": "Default",
+			"uuid": "59f312c8-020e-7c3d-8e12-b699255f3d6c",
+			"texture_map": {},
+			"excluded_nodes": [],
+			"is_default": true
+		},
+		"list": []
+	},
+	"animations": [
+		{
+			"uuid": "20642b0e-6e40-2728-85a4-42f35257cb6e",
+			"name": "begin",
+			"loop": "once",
+			"override": false,
+			"length": 0.25,
+			"snapping": 20,
+			"selected": true,
+			"saved": true,
+			"path": "",
+			"scope": 0,
+			"anim_time_update": "",
+			"blend_weight": "",
+			"start_delay": "",
+			"loop_delay": "0",
+			"excluded_nodes": [],
+			"animators": {
+				"effects": {
+					"name": "Effects",
+					"type": "effect",
+					"keyframes": [
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:custom/template/onspawn_aj",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "8009b15c-3519-ee30-3507-69ea41554acf",
+							"time": 0,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						}
+					]
+				},
+				"bb7dedb3-9a0e-92c0-4d9b-bc883127e6b4": {
+					"name": "all",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"ba31098a-af2e-07fe-6e55-6fa65175593a": {
+					"name": "special_hitbox",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"3102e53c-575d-7503-f508-77737bc9883f": {
+					"name": "hitbox",
+					"type": "locator",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				}
+			}
+		},
+		{
+			"uuid": "ba170b10-55f7-cb44-5729-bd4ea90f19cc",
+			"name": "death",
+			"loop": "once",
+			"override": false,
+			"length": 1,
+			"snapping": 20,
+			"selected": false,
+			"saved": true,
+			"path": "",
+			"scope": 0,
+			"anim_time_update": "",
+			"blend_weight": "",
+			"start_delay": "",
+			"loop_delay": "0",
+			"excluded_nodes": [],
+			"animators": {
+				"effects": {
+					"name": "Effects",
+					"type": "effect",
+					"keyframes": [
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:global/commands/as_entity/1 {cmd:'tag @s add bossbar.hide'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'data merge entity @s {Invulnerable:1b,NoAI:true}'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:global/music/end with entity @s data.music'}\n\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "c9800553-f953-18a7-7d31-07be41beacc4",
+							"time": 0,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:global/commands/as_entity/1 {cmd:'data merge entity @s {Health:0f}'}\nfunction aj:ceapi_template/remove/this",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "7e91aefb-aab1-bdbe-c36c-6e69ac4730b3",
+							"time": 1,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						}
+					]
+				},
+				"bb7dedb3-9a0e-92c0-4d9b-bc883127e6b4": {
+					"name": "all",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"ba31098a-af2e-07fe-6e55-6fa65175593a": {
+					"name": "special_hitbox",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"3102e53c-575d-7503-f508-77737bc9883f": {
+					"name": "hitbox",
+					"type": "locator",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				}
+			}
+		},
+		{
+			"uuid": "6a3385d5-4991-5b78-6397-089a2e03d3a2",
+			"name": "phase1end",
+			"loop": "once",
+			"override": false,
+			"length": 3,
+			"snapping": 20,
+			"selected": false,
+			"saved": true,
+			"path": "",
+			"scope": 0,
+			"anim_time_update": "",
+			"blend_weight": "",
+			"start_delay": "",
+			"loop_delay": "0",
+			"excluded_nodes": [],
+			"animators": {
+				"effects": {
+					"name": "Effects",
+					"type": "effect",
+					"keyframes": [
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/color/reset\nfunction ceapi:global/commands/as_entity/1 {cmd:'tag @s add bossbar.hide'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/on'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'data merge entity @s {Invulnerable:1}'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:global/music/end with entity @s data.music'}\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "21729c97-dbf9-a4d7-2b1e-024c0997f71d",
+							"time": 0,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:global/commands/as_entity/1 {cmd:'tag @s remove looknearest'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'tag @s remove attacking'}\n\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "41a2aef6-d9b9-3e41-7b45-749a58544be8",
+							"time": 0.05,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:global/commands/as_entity/1 {cmd:'function ceapi:boss/ceapi_template/phase2data'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'tag @s remove bossbar.hide'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/off'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'data merge entity @s {Invulnerable:0}'}\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "8c142b73-3ca3-2232-4be2-96af531acb3d",
+							"time": 3,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						}
+					]
+				},
+				"bb7dedb3-9a0e-92c0-4d9b-bc883127e6b4": {
+					"name": "all",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"ba31098a-af2e-07fe-6e55-6fa65175593a": {
+					"name": "special_hitbox",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"3102e53c-575d-7503-f508-77737bc9883f": {
+					"name": "hitbox",
+					"type": "locator",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				}
+			}
+		},
+		{
+			"uuid": "fddb7252-1c87-f92e-683f-3dcd3e116426",
+			"name": "stun",
+			"loop": "once",
+			"override": false,
+			"length": 6.75,
+			"snapping": 20,
+			"selected": false,
+			"saved": true,
+			"path": "",
+			"scope": 0,
+			"anim_time_update": "",
+			"blend_weight": "",
+			"start_delay": "",
+			"loop_delay": "0",
+			"excluded_nodes": [],
+			"animators": {
+				"bb7dedb3-9a0e-92c0-4d9b-bc883127e6b4": {
+					"name": "all",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"ba31098a-af2e-07fe-6e55-6fa65175593a": {
+					"name": "special_hitbox",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"3102e53c-575d-7503-f508-77737bc9883f": {
+					"name": "hitbox",
+					"type": "locator",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"effects": {
+					"name": "Effects",
+					"type": "effect",
+					"keyframes": [
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/sounds/success_parry\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/armor/on'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/on'}\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "0e12ea9a-aa75-f8c6-99ac-22b16ae4fdb3",
+							"time": 0,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:global/commands/as_entity/1 {cmd:\"execute facing ^ ^-1 ^-1 run function ceapi:motion/entity {strength:3}\"}\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "efccb129-5dcf-a09e-53a9-49823fce6502",
+							"time": 0.05,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:global/attacks/end with entity @s data\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/armor/off'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/off'}\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "c46c9cd0-80cb-dda3-7854-351ea8b53d6a",
+							"time": 6.75,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "#play a sound or play some particles here\n#to indicate the custom entity is stunned",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "9301bc77-7af3-9462-fafc-9bd9e7bc7ecc",
+							"time": 0.75,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "#play a sound or play some particles here\n#to indicate the custom entity is stunned",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "24f4fceb-fa0e-2282-2450-f240b8d5a926",
+							"time": 1.5,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "#play a sound or play some particles here\n#to indicate the custom entity is stunned",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "e93dbc2f-4a67-535a-10c6-1008ea2f048c",
+							"time": 2.5,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "#play a sound or play some particles here\n#to indicate the custom entity is stunned",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "764efcd8-0070-fc77-bf59-45c9fd541bad",
+							"time": 3.5,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "#play a sound or play some particles here\n#to indicate the custom entity is stunned",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "b5e7c8b4-9948-fd29-d0bb-84b75daf8bf5",
+							"time": 4.5,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "#play a sound or play some particles here\n#to indicate the custom entity is stunned",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "ade21f66-3e3a-f807-0434-16c598260e8c",
+							"time": 5.5,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						}
+					]
+				}
+			}
+		},
+		{
+			"uuid": "69bd6463-154b-15a8-1298-fb366ad54afa",
+			"name": "hurt",
+			"loop": "once",
+			"override": false,
+			"length": 0.5,
+			"snapping": 20,
+			"selected": false,
+			"saved": true,
+			"path": "",
+			"scope": 0,
+			"anim_time_update": "",
+			"blend_weight": "",
+			"start_delay": "",
+			"loop_delay": "0",
+			"excluded_nodes": [],
+			"animators": {
+				"effects": {
+					"name": "Effects",
+					"type": "effect",
+					"keyframes": [
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/color/damage/apply\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "5fc7ce99-3179-7d46-82be-e7bf5faf2cfb",
+							"time": 0,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/color/reset",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "77eaab40-3c44-a77d-c0bc-b646fe4aff7e",
+							"time": 0.5,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						}
+					]
+				},
+				"bb7dedb3-9a0e-92c0-4d9b-bc883127e6b4": {
+					"name": "all",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"ba31098a-af2e-07fe-6e55-6fa65175593a": {
+					"name": "special_hitbox",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"3102e53c-575d-7503-f508-77737bc9883f": {
+					"name": "hitbox",
+					"type": "locator",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				}
+			}
+		},
+		{
+			"uuid": "3449aec8-6604-dcfc-e1dd-53855eab6d59",
+			"name": "idle",
+			"loop": "loop",
+			"override": false,
+			"length": 6.8,
+			"snapping": 20,
+			"selected": false,
+			"saved": true,
+			"path": "",
+			"scope": 0,
+			"anim_time_update": "",
+			"blend_weight": "",
+			"start_delay": "",
+			"loop_delay": "0",
+			"excluded_nodes": [],
+			"animators": {
+				"bb7dedb3-9a0e-92c0-4d9b-bc883127e6b4": {
+					"name": "all",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"ba31098a-af2e-07fe-6e55-6fa65175593a": {
+					"name": "special_hitbox",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"3102e53c-575d-7503-f508-77737bc9883f": {
+					"name": "hitbox",
+					"type": "locator",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"effects": {
+					"name": "Effects",
+					"type": "effect"
+				}
+			}
+		},
+		{
+			"uuid": "901d5574-0fa5-dc13-ec17-67c3f8d589d6",
+			"name": "walk",
+			"loop": "loop",
+			"override": false,
+			"length": 1.2,
+			"snapping": 20,
+			"selected": false,
+			"saved": true,
+			"path": "",
+			"scope": 0,
+			"anim_time_update": "",
+			"blend_weight": "",
+			"start_delay": "",
+			"loop_delay": "0",
+			"excluded_nodes": [],
+			"animators": {
+				"bb7dedb3-9a0e-92c0-4d9b-bc883127e6b4": {
+					"name": "all",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"ba31098a-af2e-07fe-6e55-6fa65175593a": {
+					"name": "special_hitbox",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"3102e53c-575d-7503-f508-77737bc9883f": {
+					"name": "hitbox",
+					"type": "locator",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"effects": {
+					"name": "Effects",
+					"type": "effect",
+					"keyframes": [
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "#add step sound effect if you want",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "7463b21c-a910-701a-4134-f0288f83121e",
+							"time": 0,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "#add step sound effect if you want",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "e47ee654-0d34-3984-f743-6d9c4fa231b2",
+							"time": 0.6,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						}
+					]
+				}
+			}
+		},
+		{
+			"uuid": "ba23768e-7bb0-773f-3104-2bcc48e102ca",
+			"name": "attack1",
+			"loop": "once",
+			"override": false,
+			"length": 2,
+			"snapping": 20,
+			"selected": false,
+			"saved": true,
+			"path": "",
+			"scope": 0,
+			"anim_time_update": "",
+			"blend_weight": "",
+			"start_delay": "",
+			"loop_delay": "0",
+			"excluded_nodes": [],
+			"animators": {
+				"bb7dedb3-9a0e-92c0-4d9b-bc883127e6b4": {
+					"name": "all",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"ba31098a-af2e-07fe-6e55-6fa65175593a": {
+					"name": "special_hitbox",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"3102e53c-575d-7503-f508-77737bc9883f": {
+					"name": "hitbox",
+					"type": "locator",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"effects": {
+					"name": "Effects",
+					"type": "effect",
+					"keyframes": [
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/sounds/windup_regular\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/armor/on'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/on'}\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "ff2d6cfd-7a62-490f-2ff0-be126a3b5e28",
+							"time": 0,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:global/attacks/end with entity @s data\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/off'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/armor/off'}",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "8133a5ea-ea18-866d-24f8-d1364553e9f9",
+							"time": 2,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						}
+					]
+				}
+			}
+		},
+		{
+			"uuid": "7e300346-6cf6-99da-58d4-67389cf7c4cb",
+			"name": "attack2",
+			"loop": "once",
+			"override": false,
+			"length": 3.25,
+			"snapping": 20,
+			"selected": false,
+			"saved": true,
+			"path": "",
+			"scope": 0,
+			"anim_time_update": "",
+			"blend_weight": "",
+			"start_delay": "",
+			"loop_delay": "0",
+			"excluded_nodes": [],
+			"animators": {
+				"bb7dedb3-9a0e-92c0-4d9b-bc883127e6b4": {
+					"name": "all",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"ba31098a-af2e-07fe-6e55-6fa65175593a": {
+					"name": "special_hitbox",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"3102e53c-575d-7503-f508-77737bc9883f": {
+					"name": "hitbox",
+					"type": "locator",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"effects": {
+					"name": "Effects",
+					"type": "effect",
+					"keyframes": [
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/sounds/windup_heavy\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/on'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/armor/on'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'tag @s add looknearest'}\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "05a8d1dc-b391-0a2f-adee-33bed719644f",
+							"time": 0,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/color/heavy/apply\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "be52a88a-64cc-780c-35f3-d3209da9382c",
+							"time": 0.25,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/color/reset\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "0c1bdfb3-ead7-1383-58c4-5631b6dd39f2",
+							"time": 0.4,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/color/heavy/apply\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "33e4c4b6-5e47-0e61-426c-7009621ece0c",
+							"time": 0.55,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/color/heavy/apply\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "763405ff-d542-08d2-38b0-d1669e52b40d",
+							"time": 0.85,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/color/reset\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "600e59e4-0765-058b-d259-6c99691da64d",
+							"time": 0.7,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/color/reset\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "ebe998c9-eb5b-630d-1404-a6b76516933c",
+							"time": 1,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:global/commands/as_entity/1 {cmd:'tag @s remove looknearest'}\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "6ed27102-ec5a-a39c-b901-9d482f4834d5",
+							"time": 1.15,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:global/attacks/end with entity @s data\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/off'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/armor/off'}",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "267926f1-7b7d-156d-5023-4764b00c024e",
+							"time": 3.25,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:global/attacks/damage/setup {damage:24,type:\"mace_smash\"}\nexecute positioned ^ ^ ^3 as @e[tag=!boss,type=!#ceapi:non-damageable,distance=..4.5] run function ceapi:global/attacks/damage/apply with storage ceapi:temp damage\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "b59b4407-035f-a29b-d971-923b86a6220e",
+							"time": 1.55,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:global/commands/as_entity/1 {cmd:'function ceapi:global/special_attacks/heavy/on'}\n\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "d7695174-2d5c-afa0-535e-0aba89584bcd",
+							"time": 1.5,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:global/commands/as_entity/1 {cmd:'function ceapi:global/special_attacks/heavy/off'}\n\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "7233ec32-2d76-a006-eb39-04abf19a07ca",
+							"time": 1.6,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						}
+					]
+				}
+			}
+		},
+		{
+			"uuid": "d66e6b9f-286a-28c1-23b5-a18136bf835f",
+			"name": "attack3",
+			"loop": "once",
+			"override": false,
+			"length": 3,
+			"snapping": 20,
+			"selected": false,
+			"saved": true,
+			"path": "",
+			"scope": 0,
+			"anim_time_update": "",
+			"blend_weight": "",
+			"start_delay": "",
+			"loop_delay": "0",
+			"excluded_nodes": [],
+			"animators": {
+				"bb7dedb3-9a0e-92c0-4d9b-bc883127e6b4": {
+					"name": "all",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"ba31098a-af2e-07fe-6e55-6fa65175593a": {
+					"name": "special_hitbox",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false,
+					"keyframes": [
+						{
+							"channel": "position",
+							"data_points": [
+								{
+									"x": "0",
+									"y": "15",
+									"z": "0"
+								}
+							],
+							"uuid": "0be6682e-26a1-0a81-a84c-5a4154c6cec9",
+							"time": 0,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "position",
+							"data_points": [
+								{
+									"x": "0",
+									"y": "16",
+									"z": "0"
+								}
+							],
+							"uuid": "948c18b7-703e-5a02-aa4c-a4218a3df640",
+							"time": 3,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						}
+					]
+				},
+				"3102e53c-575d-7503-f508-77737bc9883f": {
+					"name": "hitbox",
+					"type": "locator",
+					"rotation_global": false,
+					"quaternion_interpolation": false,
+					"keyframes": [
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"x": "0",
+									"y": "0",
+									"z": "0",
+									"function": "function ceapi:global/special_attacks/parry/on {w:3,h:3}",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "335fc0c2-a3b0-68bd-1c5a-0e1d8647d643",
+							"time": 1.5,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"x": "0",
+									"y": "0",
+									"z": "0",
+									"function": "function ceapi:global/special_attacks/parry/off\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "8e9cf626-83b4-b146-8d2d-c63f482b61d7",
+							"time": 1.95,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						}
+					]
+				},
+				"effects": {
+					"name": "Effects",
+					"type": "effect",
+					"keyframes": [
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/sounds/windup_parry\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/armor/on'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/on'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'tag @s add looknearest'}\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "cb917119-e543-086a-1784-cc62bc1c0552",
+							"time": 0,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/color/parry/apply\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "521e4636-e508-765a-18cc-7cb04be6bc6f",
+							"time": 0.25,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/color/reset\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "813aa0b8-4fe4-e6ec-b0fc-2faa62bf855b",
+							"time": 0.4,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/color/parry/apply\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "f8088667-c9e8-83bc-8561-ee09ed662364",
+							"time": 0.55,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/color/reset\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "675dbc7b-5311-2ff4-1b7b-fbd2bd84be52",
+							"time": 0.7,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/color/parry/apply\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "27f6c77b-d595-2e73-829b-e9696a9dac17",
+							"time": 0.85,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/color/reset\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "1f03c182-5476-570e-43af-92dd621b3afd",
+							"time": 1,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:global/attacks/end with entity @s data\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/off'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/armor/off'}",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "3336877a-3f9c-2790-d6e3-8f75fcdabffa",
+							"time": 3,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:global/commands/as_entity/1 {cmd:'tag @s remove looknearest'}",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "9b09224d-6aa1-76f1-6848-ecfddbeb064a",
+							"time": 1.15,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						}
+					]
+				}
+			}
+		},
+		{
+			"uuid": "5730d2da-c8df-0a1e-3a50-bbbbfb5b4f36",
+			"name": "attack4",
+			"loop": "once",
+			"override": false,
+			"length": 3.25,
+			"snapping": 20,
+			"selected": false,
+			"saved": true,
+			"path": "",
+			"scope": 0,
+			"anim_time_update": "",
+			"blend_weight": "",
+			"start_delay": "",
+			"loop_delay": "0",
+			"excluded_nodes": [],
+			"animators": {
+				"bb7dedb3-9a0e-92c0-4d9b-bc883127e6b4": {
+					"name": "all",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"ba31098a-af2e-07fe-6e55-6fa65175593a": {
+					"name": "special_hitbox",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"3102e53c-575d-7503-f508-77737bc9883f": {
+					"name": "hitbox",
+					"type": "locator",
+					"rotation_global": false,
+					"quaternion_interpolation": false,
+					"keyframes": [
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"x": "0",
+									"y": "0",
+									"z": "0",
+									"function": "function ceapi:global/special_attacks/reaction/on {w:4.0,h:4.0}",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "9cbef9e4-dca1-8216-044f-1e17b4dba68c",
+							"time": 1,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"x": "0",
+									"y": "0",
+									"z": "0",
+									"function": "function ceapi:global/special_attacks/reaction/off\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "0745a23e-0183-1dc5-e660-06cf475039b4",
+							"time": 3,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						}
+					]
+				},
+				"effects": {
+					"name": "Effects",
+					"type": "effect",
+					"keyframes": [
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/sounds/windup_reaction\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/armor/on'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/on'}",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "212c83bc-b235-3be8-5115-d9e3b291f9a4",
+							"time": 0,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/color/reaction/apply\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "a6973678-15c6-7559-cb38-b098dbdf4320",
+							"time": 0.25,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/color/reset\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "6a2711e4-3c21-7187-2cae-d9f095fe1a06",
+							"time": 0.4,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/color/reaction/apply\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "18f8f416-7782-f1f1-aef8-38b5fd27b99f",
+							"time": 0.55,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/color/reset\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "553ec9dc-fbc4-0c68-3df7-fae8bbf91f74",
+							"time": 0.7,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/color/reaction/apply\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "5244ef47-72eb-8ade-5232-dd78e4db2289",
+							"time": 0.85,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/color/reset\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "4cc1851b-036a-5adb-e525-308639cb85a7",
+							"time": 1,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:global/attacks/end with entity @s data\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/off'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/armor/off'}",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "55676079-db1c-2f94-dfdb-690c50321db3",
+							"time": 3.25,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						}
+					]
+				}
+			}
+		},
+		{
+			"uuid": "955ced5b-6e1e-3c77-d2b1-4a111bfd6323",
+			"name": "attack4s",
+			"loop": "once",
+			"override": false,
+			"length": 3,
+			"snapping": 20,
+			"selected": false,
+			"saved": true,
+			"path": "",
+			"scope": 0,
+			"anim_time_update": "",
+			"blend_weight": "",
+			"start_delay": "",
+			"loop_delay": "0",
+			"excluded_nodes": [],
+			"animators": {
+				"bb7dedb3-9a0e-92c0-4d9b-bc883127e6b4": {
+					"name": "all",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"ba31098a-af2e-07fe-6e55-6fa65175593a": {
+					"name": "special_hitbox",
+					"type": "bone",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"3102e53c-575d-7503-f508-77737bc9883f": {
+					"name": "hitbox",
+					"type": "locator",
+					"rotation_global": false,
+					"quaternion_interpolation": false
+				},
+				"effects": {
+					"name": "Effects",
+					"type": "effect",
+					"keyframes": [
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:tools/sounds/success_reaction\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/armor/on'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/off'}",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "04e8359d-6dc8-efc6-96aa-9ba2656fb9c8",
+							"time": 0,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function ceapi:global/attacks/end with entity @s data\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/off'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/armor/off'}",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "e08cb289-e668-8507-12ea-3bab2b9db6f3",
+							"time": 3,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						},
+						{
+							"channel": "function",
+							"data_points": [
+								{
+									"function": "function aj:ceapi_golem/animations/walk/resume\n\n",
+									"execute_condition": "",
+									"repeat": false,
+									"repeat_frequency": 1
+								}
+							],
+							"uuid": "7ba9e459-062a-f656-4454-f819b4c4011f",
+							"time": 0.75,
+							"color": -1,
+							"interpolation": "linear",
+							"easing": "linear",
+							"easingArgs": []
+						}
+					]
+				}
+			}
+		}
+	]
+}

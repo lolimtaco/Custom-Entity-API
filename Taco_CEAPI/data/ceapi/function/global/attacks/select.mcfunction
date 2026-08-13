@@ -1,0 +1,17 @@
+#choose atk based on distance from enemy
+
+#if = close
+$execute on target if entity @s[distance=..$(range_close)] as $(EntityUUID) at @s run function ceapi:global/attacks/select/close/1 with entity @s data.attacks
+
+#if = mid
+$execute on target if entity @s[distance=$(range_close)..$(range_far)] as $(EntityUUID) at @s run function ceapi:global/attacks/select/mid/1 with entity @s data.attacks
+
+#if = far
+$execute on target if entity @s[distance=$(range_far)..] as $(EntityUUID) at @s run function ceapi:global/attacks/select/far/1 with entity @s data.attacks
+
+#play attack after getting data
+function ceapi:global/attacks/play with entity @s data.attacks
+
+
+#stop attacking
+$scoreboard players reset $(EntityUUID) ceapi.ce.atkrng

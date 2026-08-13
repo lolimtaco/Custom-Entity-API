@@ -1,0 +1,1 @@
+execute unless entity @s[tag=attacking] run function ceapi:global/anim/melee with entity @s data
