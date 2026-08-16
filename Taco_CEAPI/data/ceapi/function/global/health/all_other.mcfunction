@@ -15,7 +15,7 @@ scoreboard players reset $temp2 ceapi.ce.health
 
 
 #if our health is less than 0, play death
-execute if score @s ceapi.ce.health matches ..0 run return run function ceapi:global/anim/death with entity @s data.onhurt
+execute if score @s ceapi.ce.health matches ..0 run return run function ceapi:global/anim/death with storage ceapi:temp args.onhurt
 
 #if we didnt just die then reset our health to 1024
 data modify entity @s Health set value 1024

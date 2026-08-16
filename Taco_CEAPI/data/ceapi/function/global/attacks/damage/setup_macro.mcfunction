@@ -1,7 +1,5 @@
-$data modify storage ceapi:temp damage.amount set value '$(damage)'
-$data modify storage ceapi:temp damage.type set value '$(type)'
-$data modify storage ceapi:temp damage.by set from entity @s data.$(by)
-$data modify storage ceapi:temp damage.from set from entity @s data.$(from)
-
-#function ceapi:global/attacks/damage/apply with storage ceapi:temp damage
-
+data remove storage ceapi:temp args
+function ceapi:global/data_manager/prepare
+function ceapi:global/data_manager/read/basic with storage ceapi:temp args
+$data modify storage ceapi:temp args merge value {damage:$(damage),type:"$(type)",by:"$(by)",from:"$(from)"}
+function ceapi:zzz/global/attacks/damage/setup_macro with storage ceapi:temp args

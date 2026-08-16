@@ -1,2 +1,1 @@
-$bossbar set $(id) color $(color)
-$bossbar set $(id) name $(name)
+$function ceapi:zzz/global/bossbar/edit with storage ceapi:entities $(id).bossbar

@@ -3,7 +3,7 @@
 		"format": "animated-java:format/blueprint",
 		"format_version": "1.10.1",
 		"uuid": "1ca2c891-b024-b178-e90e-dcc86d5411c3",
-		"save_location": "E:\\MINECRAFT\\SERVER CONTENT\\SMITHED SUMMIT\\Custom Entity API\\template_models\\ceapi_template.ajblueprint",
+		"save_location": "E:\\MINECRAFT\\PUBLIC PROJECTS\\Custom Entity API\\template_models\\ceapi_template.ajblueprint",
 		"last_used_blueprint_id": ""
 	},
 	"resolution": {
@@ -13,8 +13,9 @@
 	"blueprint_settings": {
 		"blueprint_id": "aj:ceapi_template",
 		"render_box": [48, 48],
-		"target_minecraft_version": "1.21.10",
-		"on_post_tick_function": "function ceapi:global/model with entity @s data"
+		"target_minecraft_version": "26.2",
+		"on_remove_function": "function ceapi:debug/remove_id_as_entity",
+		"on_post_tick_function": "function ceapi:global/model"
 	},
 	"elements": [
 		{
@@ -134,7 +135,7 @@
 			"override": false,
 			"length": 0.25,
 			"snapping": 20,
-			"selected": true,
+			"selected": false,
 			"saved": true,
 			"path": "",
 			"scope": 0,
@@ -212,7 +213,7 @@
 							"channel": "function",
 							"data_points": [
 								{
-									"function": "function ceapi:global/commands/as_entity/1 {cmd:'tag @s add bossbar.hide'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'data merge entity @s {Invulnerable:1b,NoAI:true}'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:global/music/end with entity @s data.music'}\n\n",
+									"function": "function ceapi:global/commands/as_entity/1 {cmd:'tag @s add bossbar.hide'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'data merge entity @s {Invulnerable:1b,NoAI:true}'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:global/music/end'}\n\n",
 									"execute_condition": "",
 									"repeat": false,
 									"repeat_frequency": 1
@@ -289,7 +290,7 @@
 							"channel": "function",
 							"data_points": [
 								{
-									"function": "function ceapi:tools/color/reset\nfunction ceapi:global/commands/as_entity/1 {cmd:'tag @s add bossbar.hide'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/on'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'data merge entity @s {Invulnerable:1}'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:global/music/end with entity @s data.music'}\n",
+									"function": "function ceapi:tools/color/reset\nfunction ceapi:global/commands/as_entity/1 {cmd:'tag @s add bossbar.hide'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/on'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'data merge entity @s {Invulnerable:1}'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:global/music/end'}\n",
 									"execute_condition": "",
 									"repeat": false,
 									"repeat_frequency": 1
@@ -435,7 +436,7 @@
 							"channel": "function",
 							"data_points": [
 								{
-									"function": "function ceapi:global/attacks/end with entity @s data\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/armor/off'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/off'}\n",
+									"function": "function ceapi:global/attacks/end\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/armor/off'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/off'}\n",
 									"execute_condition": "",
 									"repeat": false,
 									"repeat_frequency": 1
@@ -809,7 +810,7 @@
 							"channel": "function",
 							"data_points": [
 								{
-									"function": "function ceapi:global/attacks/end with entity @s data\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/off'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/armor/off'}",
+									"function": "function ceapi:global/attacks/end\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/off'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/armor/off'}",
 									"execute_condition": "",
 									"repeat": false,
 									"repeat_frequency": 1
@@ -1005,7 +1006,7 @@
 							"channel": "function",
 							"data_points": [
 								{
-									"function": "function ceapi:global/attacks/end with entity @s data\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/off'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/armor/off'}",
+									"function": "function ceapi:global/attacks/end\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/off'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/armor/off'}",
 									"execute_condition": "",
 									"repeat": false,
 									"repeat_frequency": 1
@@ -1311,7 +1312,7 @@
 							"channel": "function",
 							"data_points": [
 								{
-									"function": "function ceapi:global/attacks/end with entity @s data\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/off'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/armor/off'}",
+									"function": "function ceapi:global/attacks/end\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/off'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/armor/off'}",
 									"execute_condition": "",
 									"repeat": false,
 									"repeat_frequency": 1
@@ -1430,7 +1431,7 @@
 							"channel": "function",
 							"data_points": [
 								{
-									"function": "function ceapi:tools/sounds/windup_reaction\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/armor/on'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/on'}",
+									"function": "function ceapi:tools/sounds/windup_reaction\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/armor/on'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/on'}\nfunction ceapi:global/special_attacks/reaction/attack_on_hit {attack:\"4s\"}\n",
 									"execute_condition": "",
 									"repeat": false,
 									"repeat_frequency": 1
@@ -1549,7 +1550,7 @@
 							"channel": "function",
 							"data_points": [
 								{
-									"function": "function ceapi:global/attacks/end with entity @s data\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/off'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/armor/off'}",
+									"function": "function ceapi:global/attacks/end\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/nomove/off'}\nfunction ceapi:global/commands/as_entity/1 {cmd:'function ceapi:tools/attribute/armor/off'}",
 									"execute_condition": "",
 									"repeat": false,
 									"repeat_frequency": 1
@@ -1573,7 +1574,7 @@
 			"override": false,
 			"length": 3,
 			"snapping": 20,
-			"selected": false,
+			"selected": true,
 			"saved": true,
 			"path": "",
 			"scope": 0,

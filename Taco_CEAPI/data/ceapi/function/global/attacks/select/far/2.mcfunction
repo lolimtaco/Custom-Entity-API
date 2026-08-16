@@ -1,1 +1,1 @@
-$execute store result entity @s data.attacks.choice int 1 run data get entity @s data.attacks.far[$(choice_index)]
+$execute store result storage ceapi:temp args.attacks.choice int 1 run data get storage ceapi:temp args.attacks.far[$(choice_index)]

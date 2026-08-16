@@ -1,1 +1,1 @@
-$bossbar set $(id) players @a[tag=ceapi.inbossfight]
+$bossbar set $(id) players @a[distance=..$(distance)]

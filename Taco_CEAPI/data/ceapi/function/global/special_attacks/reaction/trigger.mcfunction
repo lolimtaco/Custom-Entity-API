@@ -1,7 +1,8 @@
-
-$execute as $(ModelUUID) run function aj:$(model)/animations/attack$(choice)s/play with entity @s data
-$execute as $(ModelUUID) at @s run particle minecraft:trial_omen ~ ~1 ~ 1.5 1.5 1.5 0.7 60
-$execute as $(ModelUUID) at @s run particle flash{color:[0.290,0.976,1.000,1.00]} ~ ~1 ~ 1 1 1 1 5
-
 data merge entity @s {width:0,height:0}
 data remove entity @s attack
+tag @s remove reaction
+
+data remove storage ceapi:temp args
+function ceapi:global/data_manager/prepare
+function ceapi:global/data_manager/read/basic with storage ceapi:temp args
+function ceapi:zzz/global/special_attacks/reaction/trigger with storage ceapi:temp args

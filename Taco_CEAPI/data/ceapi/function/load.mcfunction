@@ -3,6 +3,7 @@ scoreboard objectives add ceapi.movement.walkingSpeedZ dummy
 scoreboard objectives add ceapi.movement.walkingSpeed dummy
 scoreboard objectives add ceapi.movement.previousState dummy
 
+scoreboard objectives add ceapi.ce.id dummy
 scoreboard objectives add ceapi.ce.health dummy
 scoreboard objectives add ceapi.ce.atkrng dummy
 scoreboard objectives add ceapi.bonusattackchance dummy

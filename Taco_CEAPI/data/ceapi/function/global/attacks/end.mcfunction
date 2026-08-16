@@ -1,3 +1,4 @@
-$execute as $(EntityUUID) run tag @s remove attacking
-$execute as $(EntityUUID) run tag @s remove phasing
-$execute as $(EntityUUID) run scoreboard players set @s ceapi.movement.previousState 1
+data remove storage ceapi:temp args
+function ceapi:global/data_manager/prepare
+function ceapi:global/data_manager/read/basic with storage ceapi:temp args
+function ceapi:zzz/global/attacks/end with storage ceapi:temp args

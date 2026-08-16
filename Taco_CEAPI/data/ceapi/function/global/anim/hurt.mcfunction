@@ -1,1 +1,1 @@
-$execute as $(ModelUUID) run function aj:$(model)/animations/hurt/resume
+$execute as $(ModelUUID) run function $(model_namespace):$(model)/animations/hurt/resume
