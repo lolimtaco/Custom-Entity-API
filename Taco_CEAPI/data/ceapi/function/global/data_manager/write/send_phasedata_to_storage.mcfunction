@@ -1,4 +1,4 @@
-$data modify storage ceapi:entities $(id) merge from storage ceapi:temp args.phasedata
+$data modify storage ceapi:entities $(id) merge from storage ceapi:phasedata args
 
 #movement
 $data modify storage ceapi:entities $(id).movement.model set from storage ceapi:entities $(id).basic.model
