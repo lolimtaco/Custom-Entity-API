@@ -3,6 +3,7 @@ $execute as $(ModelUUID) if entity @s[tag=deathing] run return fail
 
 function ceapi:tools/attribute/nomove/off
 
+
 tag @s add deathing
 $tag $(ModelUUID) add deathing
 

@@ -1,4 +1,4 @@
 data remove storage ceapi:temp args
 function ceapi:global/data_manager/prepare
 function ceapi:global/data_manager/read/all with storage ceapi:temp args
-function ceapi:zzz/tools/kill
+function ceapi:zzz/tools/kill with storage ceapi:temp args.basic

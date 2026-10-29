@@ -1,0 +1,30 @@
+{
+	"anvil_cost": 999999,
+	"description": {
+		"text": "CEAPI Strafe AI But No Arrow"
+	},
+	"effects": {
+		"minecraft:projectile_spawned": [
+			{
+				"effect": {
+					"type": "minecraft:run_function",
+					"function": "ceapi:global/attacks/delete_arrow"
+				}
+			}
+		]
+	},
+	"max_cost": {
+		"base": 999999,
+		"per_level_above_first": 999999
+	},
+	"max_level": 1,
+	"min_cost": {
+		"base": 999999,
+		"per_level_above_first": 999999
+	},
+	"slots": [
+		"mainhand"
+	],
+	"supported_items": "#minecraft:enchantable/bow",
+	"weight": 1
+}

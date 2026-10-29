@@ -30,4 +30,4 @@ $data modify storage ceapi:entities $(id).attacks.ModelUUID set from storage cea
 #attacks
 $data modify storage ceapi:entities $(id).attacks.EntityUUID set from storage ceapi:entities $(id).basic.EntityUUID
 
-data remove storage ceapi:temp args.phasedata
+data remove storage ceapi:phasedata args
